@@ -3,14 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leanseat — Microsoft 365 license audit</title>
+<title>Leanseat: find unused Microsoft 365 licenses | One-off license audit</title>
 <meta name="claude:search" content="Sales page for Leanseat, a one-off Microsoft 365 license audit that runs on the customer's own Windows PC. Shows a sample Excel report with handwritten notes, plain pricing in euros, honest answers to common questions and an email link for early access. Plain white page with black text and mint highlighter marks, like a small product page.">
 <meta name="description" content="Find the Microsoft 365 licenses you pay for and nobody uses. Runs on your PC, read-only, and shows the savings before you pay.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://leanseat.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leanseat.app/">
+<meta property="og:title" content="Leanseat: find unused Microsoft 365 licenses">
+<meta property="og:description" content="A one-off license audit that runs on your own PC. Read-only, no cloud, and you see the savings before you pay.">
+<meta property="og:image" content="https://leanseat.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Leanseat","applicationCategory":"BusinessApplication","operatingSystem":"Windows","description":"One-off Microsoft 365 license audit that runs on your own PC and finds unassigned, inactive, overlapping and oversized licenses.","url":"https://leanseat.app/","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"249","highPrice":"2900","offerCount":"4"}}</script>
 <style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(fonts/caveat-latin-600-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#eeeeee);--soft:light-dark(#5a5a5a,#aaaaaa);--line:light-dark(#e6e6e6,#2b2b2b);--mark:light-dark(#b8f5d0,#1f5a3a);--pen:light-dark(#1d6b45,#8fe7b4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -20,7 +33,7 @@ h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em}
 h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:18px;letter-spacing:0}
 p{margin:0 0 1em}a{color:inherit}
 mark{background:linear-gradient(100deg,transparent 2%,var(--mark) 4%,var(--mark) 96%,transparent 98%);color:inherit;padding:0 .15em}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.narrow{max-width:700px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.narrow>*{max-width:700px}
 section{padding:84px 0}
 .hand{font-family:Caveat,cursive;color:var(--pen);font-size:23px;line-height:1.1}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
@@ -37,11 +50,12 @@ section{padding:84px 0}
 .logo span{background:var(--mark);padding:0 4px;border-radius:3px}
 .top a.l{margin-left:auto;color:var(--soft);text-decoration:none;font-weight:500}
 .top a.l+a.l{margin-left:0}
-@media(max-width:600px){.top a.l{display:none}}
+.top .cta{min-height:40px;padding:0 14px;font-size:15px}
+@media(max-width:600px){.top a.l{display:none}.top .cta{margin-left:auto}}
 </style>
 <div class="top"><div class="wrap">
   <a class="logo" href="#top">lean<span>seat</span></a>
-  <a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">Questions</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">Questions</a><a class="btn cta" href="#download">Early access</a>
 </div></div>
 
 <style>
@@ -55,7 +69,7 @@ section{padding:84px 0}
 .xl{position:relative;font:13px/1.3 "Segoe UI",Inter,sans-serif;color:#1b1b1b}
 .sheet{background:#fff;border:1px solid #c9c9c9;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.14);overflow:hidden;transform:rotate(-.6deg)}
 .bar{background:#1d6b45;color:#fff;padding:7px 12px;font-size:12px}
-.grid{display:grid;grid-template-columns:28px minmax(0,2.6fr) minmax(0,1.6fr) minmax(0,1fr);}
+.grid{display:grid;grid-template-columns:28px minmax(0,2.6fr) minmax(0,1fr) max-content}
 .grid div{border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .h{background:#f3f3f3;color:#666;text-align:center;padding:3px}
 .grid .n{background:#f3f3f3;color:#666;text-align:center;padding:6px 2px}
@@ -63,11 +77,10 @@ section{padding:84px 0}
 .grid .g{background:#dff5e8}
 .tabs{display:flex;gap:2px;background:#f3f3f3;padding:4px 8px 0;font-size:12px}
 .tabs span{padding:4px 12px;color:#666}.tabs span.on{background:#fff;color:#1d6b45;font-weight:600;border-bottom:2px solid #1d6b45}
-.note1,.note2{position:absolute;max-width:170px}
-.note1{right:-6px;top:-44px;transform:rotate(3deg)}
-.note2{left:-18px;bottom:-58px;transform:rotate(-3deg)}
-.xl small{display:block;margin-top:70px;color:var(--soft);font-size:13px}
-@media(max-width:600px){.note1{right:0;top:-40px}.note2{left:0}}
+.note1{text-align:right;margin:0 8px 8px 0;transform:rotate(2deg)}
+.note2{margin:14px 0 0 8px;transform:rotate(-2deg)}
+.xl small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+@media(max-width:600px){.xl{font-size:12px}.grid div{padding:5px 6px}.note1{text-align:left}.sheet{transform:none}}
 </style>
 <div class="wrap" id="top">
   <div class="hero">
@@ -76,7 +89,7 @@ section{padding:84px 0}
       <p>Most companies are. Leanseat finds them. It runs on your own PC, only reads your tenant, and tells you how much you'd save before you pay anything.</p>
       <div class="row"><a class="btn" href="#download">Get early access</a><a class="s" href="#sample">or look at a sample report</a></div>
     </div>
-    <div class="xl" aria-label="Sample report in Excel">
+    <div class="xl" role="img" aria-label="Sample Leanseat report in Excel: 412 licensed users, €312,400 annual spend, €24,860 savings you can act on now and €17,000 to check first">
       <div class="hand note1">this is the number your finance team wants ↓</div>
       <div class="sheet">
         <div class="bar">M365-License-Report.xlsx</div>
@@ -90,9 +103,9 @@ section{padding:84px 0}
           <div class="n">6</div><div></div><div></div><div></div>
           <div class="n">7</div><div class="b">Top actions</div><div class="b">Users</div><div class="b r">Per year</div>
           <div class="n">8</div><div>Unassigned licenses</div><div>—</div><div class="r">€17,050</div>
-          <div class="n">9</div><div>No sign-in for 90 days</div><div>14</div><div class="r">€6,550</div>
+          <div class="n">9</div><div>No sign-in for 90 days</div><div>14</div><div class="r">€6,552</div>
           <div class="n">10</div><div>E5 used like E3</div><div>9</div><div class="r">€2,270</div>
-          <div class="n">11</div><div>Add-on already in plan</div><div>6</div><div class="r">€1,080</div>
+          <div class="n">11</div><div>Add-on already in E5</div><div>6</div><div class="r">€1,008</div>
         </div>
         <div class="tabs"><span class="on">Summary</span><span>Actions</span><span>Risks</span><span>Data</span></div>
       </div>
@@ -111,7 +124,7 @@ section{padding:84px 0}
 <section class="how" id="how"><div class="wrap narrow">
   <h2>How it works</h2>
   <ol>
-    <li><div><h3>Run it on a Windows PC</h3><p>A PowerShell script pulls your licenses and usage reports from Microsoft Graph with read-only permissions. You can open it in Notepad and read every line first. Most of the first run is waiting for Microsoft's reports.</p></div></li>
+    <li><div><h3>Run it on a Windows PC</h3><p>A PowerShell script pulls your licenses and usage reports from Microsoft Graph with read-only permissions. The script is plain text: open it in Notepad and read every line first. Most of the first run is waiting for Microsoft's reports.</p></div></li>
     <li><div><h3>Look at the free preview</h3><p>You see your total spend, how much you could save, what kind of changes that would take, and which price tier you're in. No card, no account.</p></div></li>
     <li><div><h3>Buy the full report if it's worth it</h3><p>If the saving makes sense, you pay once and get the Excel report with every user, every license and what to do about it. If it doesn't, you've lost nothing.</p></div></li>
   </ol>
@@ -137,8 +150,8 @@ section{padding:84px 0}
     <tbody>
       <tr><td>j.alves@example.com</td><td>No sign-in, mail or Teams for 90 days</td><td>Remove Microsoft 365 E3</td><td><span class="st go">Ready</span></td><td>€468</td></tr>
       <tr><td>m.costa@example.com</td><td>Only uses mail, Teams and Office apps</td><td>Move from E5 to E3</td><td><span class="st">Check first</span></td><td>€252</td></tr>
-      <tr><td>p.reis@example.com</td><td>Has Visio Plan 2 twice: add-on and in plan</td><td>Remove the add-on</td><td><span class="st go">Ready</span></td><td>€180</td></tr>
-      <tr><td>finance-shared@example.com</td><td>Shared mailbox holding a license</td><td>Leave it unless you know why</td><td><span class="st">Don't touch</span></td><td>—</td></tr>
+      <tr><td>p.reis@example.com</td><td>Power BI Pro add-on, already included in E5</td><td>Remove the add-on</td><td><span class="st go">Ready</span></td><td>€168</td></tr>
+      <tr><td>finance-shared@example.com</td><td>Shared mailbox holding a license</td><td>Leave it unless you know it's not needed</td><td><span class="st">Don't touch</span></td><td>—</td></tr>
     </tbody>
   </table>
   <p class="after">Sample rows. The real report also has a risks sheet and the raw data behind each recommendation, so you can show your work to whoever signs off.</p>
@@ -152,10 +165,10 @@ section{padding:84px 0}
 <section id="privacy" style="border-top:1px solid var(--line)"><div class="wrap priv">
   <div>
     <h2>There's no cloud. That's the point.</h2>
-    <p>There's no Leanseat server, so your data is never sent anywhere. There's nothing to store, nothing to breach, and nothing for your security team to review except the script itself.</p>
+    <p>There's no Leanseat server, so your data never leaves your PC. There's nothing to store and nothing to breach, and your security team can read the collection script before anyone runs it.</p>
   </div>
   <ul>
-    <li>Read-only Microsoft Graph permissions. An admin approves them once, and the Permissions and Privacy document lists every one.</li>
+    <li>Read-only Microsoft Graph permissions. An admin approves them once. The Permissions and Privacy document that comes with the download lists every one.</li>
     <li>User names are swapped for keys in the export. The version with names is only created on your PC, outside the export folder.</li>
     <li>The license check works offline. Leanseat never phones home.</li>
     <li>It never changes anything in your tenant. It recommends; you decide.</li>
@@ -168,8 +181,6 @@ section{padding:84px 0}
 .price td{padding:16px 4px;border-bottom:1px solid var(--line)}
 .price td:last-child{text-align:right;font-weight:800;font-size:24px}
 .price small{display:block;color:var(--soft);font-size:14px}
-.price tr.pop td:first-child::after{content:"most companies land here";font:600 20px Caveat,cursive;color:var(--pen);margin-left:12px}
-@media(max-width:600px){.price tr.pop td:first-child::after{display:block;margin:4px 0 0}}
 </style>
 <section id="pricing"><div class="wrap">
   <div class="narrow">
@@ -178,7 +189,7 @@ section{padding:84px 0}
   </div>
   <table class="price">
     <tr><td>Up to 100 licensed users</td><td>€249</td></tr>
-    <tr class="pop"><td>Up to 500</td><td>€690</td></tr>
+    <tr><td>Up to 500</td><td>€690</td></tr>
     <tr><td>Up to 2,000</td><td>€1,490</td></tr>
     <tr><td>Up to 5,000</td><td>€2,900</td></tr>
     <tr><td>More than that<small>or you're a consultant with several clients</small></td><td style="font-size:17px;font-weight:600">Get in touch</td></tr>
@@ -189,22 +200,23 @@ section{padding:84px 0}
 <style>
 #faq details{border-bottom:1px solid var(--line);padding:18px 0}
 #faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+#faq summary::-webkit-details-marker{display:none}
 #faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--soft)}
 #faq details[open] summary::after{content:"–"}
 #faq details p{color:var(--soft);margin:12px 0 0}
 </style>
 <section id="faq"><div class="wrap narrow">
   <h2>Questions</h2>
-  <details><summary>Does it work on a Mac?</summary><p>Not yet. It needs Windows and PowerShell 7. You don't need Python or anything else installed.</p></details>
+  <details><summary>Does it work on a Mac?</summary><p>Not yet. It needs Windows, PowerShell 7 and Microsoft's Graph PowerShell module. The guide shows how to install both. You don't need Python.</p></details>
   <details><summary>What permissions does it ask for?</summary><p>Read-only access to users, licenses and usage reports through Microsoft Graph. Your admin approves them once. The Admin Guide walks through it step by step, including the most common sign-in problems.</p></details>
   <details><summary>Our usage reports show "(Unknown)" instead of names.</summary><p>Microsoft hides names in usage reports when a privacy setting in the admin center is on, and sometimes for a while on new tenants. The guide shows where to check. Without names, Leanseat still finds unassigned licenses, but it can't judge who is active.</p></details>
   <details><summary>Why no refunds?</summary><p>Because you see the saving and the price before you pay. If the numbers don't work for you, just don't buy.</p></details>
-  <details><summary>Can I run it again next month?</summary><p>Within the 30 days, as often as you like. For a fresh look later, say before your next renewal, you buy a new license for that tenant.</p></details>
+  <details><summary>Can I run it more than once?</summary><p>Within the 30 days, as often as you like. For a fresh look later, say before your next renewal, you buy a new license for that tenant.</p></details>
   <details><summary>Is this made by Microsoft?</summary><p>No. It's an independent tool for Microsoft 365.</p></details>
 </div></section>
 
 <style>
-#download{background:var(--mark);color:#141414}
+#download{background:#b8f5d0;color:#141414}
 #download h2{max-width:22ch}
 #download .btn{background:#141414;color:#fff;margin:8px 0 12px}
 </style>
@@ -219,7 +231,7 @@ footer{padding:32px 0;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 <footer><div class="wrap">
-  <span>Leanseat · <a href="mailto:hello@leanseat.app">hello@leanseat.app</a></span>
+  <span>© 2026 Leanseat · <a href="mailto:hello@leanseat.app">hello@leanseat.app</a></span>
   <span>Microsoft 365 is a trademark of Microsoft Corporation. Leanseat isn't affiliated with Microsoft.</span>
 </div></footer>
 
