@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leanseat — Microsoft 365 license audit</title>
+<meta name="claude:search" content="Sales page for Leanseat, a one-off Microsoft 365 license audit that runs on the customer's own Windows PC. Shows a sample Excel report with handwritten notes, plain pricing in euros, honest answers to common questions and an email link for early access. Plain white page with black text and mint highlighter marks, like a small product page.">
+<meta name="description" content="Find the Microsoft 365 licenses you pay for and nobody uses. Runs on your PC, read-only, and shows the savings before you pay.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#eeeeee);--soft:light-dark(#5a5a5a,#aaaaaa);--line:light-dark(#e6e6e6,#2b2b2b);--mark:light-dark(#b8f5d0,#1f5a3a);--pen:light-dark(#1d6b45,#8fe7b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:18px;letter-spacing:0}
+p{margin:0 0 1em}a{color:inherit}
+mark{background:linear-gradient(100deg,transparent 2%,var(--mark) 4%,var(--mark) 96%,transparent 98%);color:inherit;padding:0 .15em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.narrow{max-width:700px}
+section{padding:84px 0}
+.hand{font-family:Caveat,cursive;color:var(--pen);font-size:23px;line-height:1.1}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo span{background:var(--mark);padding:0 4px;border-radius:3px}
+.top a.l{margin-left:auto;color:var(--soft);text-decoration:none;font-weight:500}
+.top a.l+a.l{margin-left:0}
+@media(max-width:600px){.top a.l{display:none}}
+</style>
+<div class="top"><div class="wrap">
+  <a class="logo" href="#top">lean<span>seat</span></a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">Questions</a>
+</div></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:72px 0 56px}
+.hero h1{font-size:clamp(38px,5vw,58px)}
+.hero p{font-size:19px;color:var(--soft);max-width:34em}
+.hero .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
+.hero .row a.s{color:var(--soft)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:48px}}
+/* the spreadsheet */
+.xl{position:relative;font:13px/1.3 "Segoe UI",Inter,sans-serif;color:#1b1b1b}
+.sheet{background:#fff;border:1px solid #c9c9c9;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.14);overflow:hidden;transform:rotate(-.6deg)}
+.bar{background:#1d6b45;color:#fff;padding:7px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:28px minmax(0,2.6fr) minmax(0,1.6fr) minmax(0,1fr);}
+.grid div{border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .h{background:#f3f3f3;color:#666;text-align:center;padding:3px}
+.grid .n{background:#f3f3f3;color:#666;text-align:center;padding:6px 2px}
+.grid .b{font-weight:700}.grid .r{text-align:right}
+.grid .g{background:#dff5e8}
+.tabs{display:flex;gap:2px;background:#f3f3f3;padding:4px 8px 0;font-size:12px}
+.tabs span{padding:4px 12px;color:#666}.tabs span.on{background:#fff;color:#1d6b45;font-weight:600;border-bottom:2px solid #1d6b45}
+.note1,.note2{position:absolute;max-width:170px}
+.note1{right:-6px;top:-44px;transform:rotate(3deg)}
+.note2{left:-18px;bottom:-58px;transform:rotate(-3deg)}
+.xl small{display:block;margin-top:70px;color:var(--soft);font-size:13px}
+@media(max-width:600px){.note1{right:0;top:-40px}.note2{left:0}}
+</style>
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>You're paying for Microsoft 365 licenses <mark>nobody uses.</mark></h1>
+      <p>Most companies are. Leanseat finds them. It runs on your own PC, only reads your tenant, and tells you how much you'd save before you pay anything.</p>
+      <div class="row"><a class="btn" href="#download">Get early access</a><a class="s" href="#sample">or look at a sample report</a></div>
+    </div>
+    <div class="xl" aria-label="Sample report in Excel">
+      <div class="hand note1">this is the number your finance team wants ↓</div>
+      <div class="sheet">
+        <div class="bar">M365-License-Report.xlsx</div>
+        <div class="grid">
+          <div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div>
+          <div class="n">1</div><div class="b">Summary</div><div></div><div></div>
+          <div class="n">2</div><div>Licensed users</div><div></div><div class="r">412</div>
+          <div class="n">3</div><div>Annual Microsoft 365 spend</div><div></div><div class="r">€312,400</div>
+          <div class="n">4</div><div class="b g">Savings you can act on now</div><div class="g"></div><div class="r b g">€24,860</div>
+          <div class="n">5</div><div>Savings to check first</div><div></div><div class="r">€17,000</div>
+          <div class="n">6</div><div></div><div></div><div></div>
+          <div class="n">7</div><div class="b">Top actions</div><div class="b">Users</div><div class="b r">Per year</div>
+          <div class="n">8</div><div>Unassigned licenses</div><div>—</div><div class="r">€17,050</div>
+          <div class="n">9</div><div>No sign-in for 90 days</div><div>14</div><div class="r">€6,550</div>
+          <div class="n">10</div><div>E5 used like E3</div><div>9</div><div class="r">€2,270</div>
+          <div class="n">11</div><div>Add-on already in plan</div><div>6</div><div class="r">€1,080</div>
+        </div>
+        <div class="tabs"><span class="on">Summary</span><span>Actions</span><span>Risks</span><span>Data</span></div>
+      </div>
+      <div class="hand note2">"check first" = it won't tell you to cut it blindly</div>
+      <small>Made-up numbers from a fictitious company. Yours will be different.</small>
+    </div>
+  </div>
+</div>
+
+<style>
+.how ol{list-style:none;padding:0;margin:32px 0 0;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 16px;padding:22px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);font:600 34px/1 Caveat,cursive;color:var(--pen)}
+.how li p{margin:0;color:var(--soft)}
+</style>
+<section class="how" id="how"><div class="wrap narrow">
+  <h2>How it works</h2>
+  <ol>
+    <li><div><h3>Run it on a Windows PC</h3><p>A PowerShell script pulls your licenses and usage reports from Microsoft Graph with read-only permissions. You can open it in Notepad and read every line first. Most of the first run is waiting for Microsoft's reports.</p></div></li>
+    <li><div><h3>Look at the free preview</h3><p>You see your total spend, how much you could save, what kind of changes that would take, and which price tier you're in. No card, no account.</p></div></li>
+    <li><div><h3>Buy the full report if it's worth it</h3><p>If the saving makes sense, you pay once and get the Excel report with every user, every license and what to do about it. If it doesn't, you've lost nothing.</p></div></li>
+  </ol>
+</div></section>
+
+<style>
+#sample{border-top:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--soft);font-size:13px}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+.st{font-weight:600;white-space:nowrap}.st.go{background:var(--mark);padding:1px 6px;border-radius:3px}
+.after{margin-top:18px;color:var(--soft);font-size:15px}
+@media(max-width:600px){.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}}
+</style>
+<section id="sample"><div class="wrap">
+  <div class="narrow">
+    <h2>It tells you what's safe to change, and what isn't.</h2>
+    <p>Cutting a license from the wrong person is worse than paying for it. So every line in the report comes with a status, and anything that needs a human decision is marked for you to check. Accounts created in the last 90 days are never counted, because new starters don't have usage yet.</p>
+  </div>
+  <table class="tbl stack">
+    <thead><tr><th>User</th><th>What it found</th><th>Suggested action</th><th>Status</th><th>Per year</th></tr></thead>
+    <tbody>
+      <tr><td>j.alves@example.com</td><td>No sign-in, mail or Teams for 90 days</td><td>Remove Microsoft 365 E3</td><td><span class="st go">Ready</span></td><td>€468</td></tr>
+      <tr><td>m.costa@example.com</td><td>Only uses mail, Teams and Office apps</td><td>Move from E5 to E3</td><td><span class="st">Check first</span></td><td>€252</td></tr>
+      <tr><td>p.reis@example.com</td><td>Has Visio Plan 2 twice: add-on and in plan</td><td>Remove the add-on</td><td><span class="st go">Ready</span></td><td>€180</td></tr>
+      <tr><td>finance-shared@example.com</td><td>Shared mailbox holding a license</td><td>Leave it unless you know why</td><td><span class="st">Don't touch</span></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="after">Sample rows. The real report also has a risks sheet and the raw data behind each recommendation, so you can show your work to whoever signs off.</p>
+</div></section>
+
+<style>
+.priv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.priv ul{margin:0;padding-left:1.1em}.priv li{margin-bottom:12px}
+@media(max-width:860px){.priv{grid-template-columns:1fr;gap:12px}}
+</style>
+<section id="privacy" style="border-top:1px solid var(--line)"><div class="wrap priv">
+  <div>
+    <h2>There's no cloud. That's the point.</h2>
+    <p>There's no Leanseat server, so your data is never sent anywhere. There's nothing to store, nothing to breach, and nothing for your security team to review except the script itself.</p>
+  </div>
+  <ul>
+    <li>Read-only Microsoft Graph permissions. An admin approves them once, and the Permissions and Privacy document lists every one.</li>
+    <li>User names are swapped for keys in the export. The version with names is only created on your PC, outside the export folder.</li>
+    <li>The license check works offline. Leanseat never phones home.</li>
+    <li>It never changes anything in your tenant. It recommends; you decide.</li>
+  </ul>
+</div></section>
+
+<style>
+#pricing{background:light-dark(#f6f6f4,#171717)}
+.price{width:100%;max-width:700px;border-collapse:collapse;margin:28px 0 18px;font-size:18px}
+.price td{padding:16px 4px;border-bottom:1px solid var(--line)}
+.price td:last-child{text-align:right;font-weight:800;font-size:24px}
+.price small{display:block;color:var(--soft);font-size:14px}
+.price tr.pop td:first-child::after{content:"most companies land here";font:600 20px Caveat,cursive;color:var(--pen);margin-left:12px}
+@media(max-width:600px){.price tr.pop td:first-child::after{display:block;margin:4px 0 0}}
+</style>
+<section id="pricing"><div class="wrap">
+  <div class="narrow">
+    <h2>Pay once. No subscription.</h2>
+    <p>The price depends on how many users hold a license, and Leanseat counts them for you in the free preview. You don't have to guess, and you can't pick the wrong tier.</p>
+  </div>
+  <table class="price">
+    <tr><td>Up to 100 licensed users</td><td>€249</td></tr>
+    <tr class="pop"><td>Up to 500</td><td>€690</td></tr>
+    <tr><td>Up to 2,000</td><td>€1,490</td></tr>
+    <tr><td>Up to 5,000</td><td>€2,900</td></tr>
+    <tr><td>More than that<small>or you're a consultant with several clients</small></td><td style="font-size:17px;font-weight:600">Get in touch</td></tr>
+  </table>
+  <p style="color:var(--soft);font-size:15px;max-width:700px">One license covers one tenant and data collected in the 30 days after you buy. Prices in euros; VAT may be added at checkout. If the preview doesn't show a saving bigger than the price, please don't buy it.</p>
+</div></section>
+
+<style>
+#faq details{border-bottom:1px solid var(--line);padding:18px 0}
+#faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+#faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--soft)}
+#faq details[open] summary::after{content:"–"}
+#faq details p{color:var(--soft);margin:12px 0 0}
+</style>
+<section id="faq"><div class="wrap narrow">
+  <h2>Questions</h2>
+  <details><summary>Does it work on a Mac?</summary><p>Not yet. It needs Windows and PowerShell 7. You don't need Python or anything else installed.</p></details>
+  <details><summary>What permissions does it ask for?</summary><p>Read-only access to users, licenses and usage reports through Microsoft Graph. Your admin approves them once. The Admin Guide walks through it step by step, including the most common sign-in problems.</p></details>
+  <details><summary>Our usage reports show "(Unknown)" instead of names.</summary><p>Microsoft hides names in usage reports when a privacy setting in the admin center is on, and sometimes for a while on new tenants. The guide shows where to check. Without names, Leanseat still finds unassigned licenses, but it can't judge who is active.</p></details>
+  <details><summary>Why no refunds?</summary><p>Because you see the saving and the price before you pay. If the numbers don't work for you, just don't buy.</p></details>
+  <details><summary>Can I run it again next month?</summary><p>Within the 30 days, as often as you like. For a fresh look later, say before your next renewal, you buy a new license for that tenant.</p></details>
+  <details><summary>Is this made by Microsoft?</summary><p>No. It's an independent tool for Microsoft 365.</p></details>
+</div></section>
+
+<style>
+#download{background:var(--mark);color:#141414}
+#download h2{max-width:22ch}
+#download .btn{background:#141414;color:#fff;margin:8px 0 12px}
+</style>
+<section id="download"><div class="wrap">
+  <h2>Launching in February. Want to be first?</h2>
+  <p>Write to <b>hello@leanseat.app</b> and you'll get the free preview and the Admin Guide as soon as downloads open.</p>
+  <a class="btn" href="mailto:hello@leanseat.app?subject=Leanseat%20early%20access">Email hello@leanseat.app</a>
+</div></section>
+
+<style>
+footer{padding:32px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+  <span>Leanseat · <a href="mailto:hello@leanseat.app">hello@leanseat.app</a></span>
+  <span>Microsoft 365 is a trademark of Microsoft Corporation. Leanseat isn't affiliated with Microsoft.</span>
+</div></footer>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+</script>
+</body>
+</html>
