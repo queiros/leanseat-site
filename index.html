@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leanseat: find unused Microsoft 365 licenses | One-off license audit</title>
 <meta name="claude:search" content="Sales page for Leanseat, a one-off Microsoft 365 license audit that runs on the customer's own Windows PC. Shows a sample Excel report with handwritten notes, plain pricing in euros, honest answers to common questions and an email link for early access. Plain white page with black text and mint highlighter marks, like a small product page.">
-<meta name="description" content="Find the Microsoft 365 licenses you pay for and nobody uses. Runs on your PC, read-only, and shows the savings before you pay.">
+<meta name="description" content="Find the Microsoft 365 licenses you pay for and nobody uses. It runs on your PC, only reads your tenant, and shows the savings before you pay.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://leanseat.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leanseat.app/">
 <meta property="og:title" content="Leanseat: find unused Microsoft 365 licenses">
-<meta property="og:description" content="A one-off license audit that runs on your own PC. Read-only, no cloud, and you see the savings before you pay.">
+<meta property="og:description" content="A one-off license audit that runs on your own PC. Read-only and cloud-free. See the savings before you pay.">
 <meta property="og:image" content="https://leanseat.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Leanseat","applicationCategory":"BusinessApplication","operatingSystem":"Windows","description":"One-off Microsoft 365 license audit that runs on your own PC and finds unassigned, inactive, overlapping and oversized licenses.","url":"https://leanseat.app/","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"249","highPrice":"2900","offerCount":"4"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Leanseat","applicationCategory":"BusinessApplication","operatingSystem":"Windows","description":"One-off Microsoft 365 license audit that runs on your own PC and finds unassigned, inactive, overlapping, and oversized licenses.","url":"https://leanseat.app/","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"249","highPrice":"2900","offerCount":"4"}}</script>
 <style>
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
@@ -86,7 +86,7 @@ section{padding:84px 0}
   <div class="hero">
     <div>
       <h1>You're paying for Microsoft 365 licenses <mark>nobody uses.</mark></h1>
-      <p>Most companies are. Leanseat finds them. It runs on your own PC, only reads your tenant, and tells you how much you'd save before you pay anything.</p>
+      <p>Unassigned seats, accounts nobody signs in to, E5 where E3 would do. Leanseat finds them. It runs on your own PC, only reads your tenant, and shows what you'd save before you pay anything.</p>
       <div class="row"><a class="btn" href="#download">Get early access</a><a class="s" href="#sample">or look at a sample report</a></div>
     </div>
     <div class="xl" role="img" aria-label="Sample Leanseat report in Excel: 412 licensed users, €312,400 annual spend, €24,860 savings you can act on now and €17,000 to check first">
@@ -124,9 +124,9 @@ section{padding:84px 0}
 <section class="how" id="how"><div class="wrap narrow">
   <h2>How it works</h2>
   <ol>
-    <li><div><h3>Run it on a Windows PC</h3><p>A PowerShell script pulls your licenses and usage reports from Microsoft Graph with read-only permissions. The script is plain text: open it in Notepad and read every line first. Most of the first run is waiting for Microsoft's reports.</p></div></li>
-    <li><div><h3>Look at the free preview</h3><p>You see your total spend, how much you could save, what kind of changes that would take, and which price tier you're in. No card, no account.</p></div></li>
-    <li><div><h3>Buy the full report if it's worth it</h3><p>If the saving makes sense, you pay once and get the Excel report with every user, every license and what to do about it. If it doesn't, you've lost nothing.</p></div></li>
+    <li><div><h3>Run it on a Windows PC</h3><p>A PowerShell script pulls your licenses and usage reports from Microsoft Graph with read-only permissions. The script is plain text: open it in Notepad and read every line first. Most of the first run is spent waiting for Microsoft's reports.</p></div></li>
+    <li><div><h3>Look at the free preview</h3><p>You see your total spend, how much you could save, what kinds of changes that would take, and which price tier you're in. No card, no account.</p></div></li>
+    <li><div><h3>Buy the full report if it's worth it</h3><p>If the savings make sense, you pay once and get the Excel report with every user, every license, and what to do about it. If it doesn't, you've lost nothing.</p></div></li>
   </ol>
 </div></section>
 
@@ -143,13 +143,13 @@ section{padding:84px 0}
 <section id="sample"><div class="wrap">
   <div class="narrow">
     <h2>It tells you what's safe to change, and what isn't.</h2>
-    <p>Cutting a license from the wrong person is worse than paying for it. So every line in the report comes with a status, and anything that needs a human decision is marked for you to check. Accounts created in the last 90 days are never counted, because new starters don't have usage yet.</p>
+    <p>Cutting a license from the wrong person is worse than paying for it. So every line in the report comes with a status, and anything that needs a human decision is marked for you to check. Accounts created in the last 90 days are never counted, because new starters don't have any usage history yet.</p>
   </div>
   <table class="tbl stack">
     <thead><tr><th>User</th><th>What it found</th><th>Suggested action</th><th>Status</th><th>Per year</th></tr></thead>
     <tbody>
-      <tr><td>j.alves@example.com</td><td>No sign-in, mail or Teams for 90 days</td><td>Remove Microsoft 365 E3</td><td><span class="st go">Ready</span></td><td>€468</td></tr>
-      <tr><td>m.costa@example.com</td><td>Only uses mail, Teams and Office apps</td><td>Move from E5 to E3</td><td><span class="st">Check first</span></td><td>€252</td></tr>
+      <tr><td>j.alves@example.com</td><td>No sign-in, mail, or Teams activity in 90 days</td><td>Remove Microsoft 365 E3</td><td><span class="st go">Ready</span></td><td>€468</td></tr>
+      <tr><td>m.costa@example.com</td><td>Only uses mail, Teams, and Office apps</td><td>Move from E5 to E3</td><td><span class="st">Check first</span></td><td>€252</td></tr>
       <tr><td>p.reis@example.com</td><td>Power BI Pro add-on, already included in E5</td><td>Remove the add-on</td><td><span class="st go">Ready</span></td><td>€168</td></tr>
       <tr><td>finance-shared@example.com</td><td>Shared mailbox holding a license</td><td>Leave it unless you know it's not needed</td><td><span class="st">Don't touch</span></td><td>—</td></tr>
     </tbody>
@@ -169,7 +169,7 @@ section{padding:84px 0}
   </div>
   <ul>
     <li>Read-only Microsoft Graph permissions. An admin approves them once. The Permissions and Privacy document that comes with the download lists every one.</li>
-    <li>User names are swapped for keys in the export. The version with names is only created on your PC, outside the export folder.</li>
+    <li>User names are swapped for keys in the export. The version with names is created only on your PC, outside the export folder.</li>
     <li>The license check works offline. Leanseat never phones home.</li>
     <li>It never changes anything in your tenant. It recommends; you decide.</li>
   </ul>
@@ -192,9 +192,9 @@ section{padding:84px 0}
     <tr><td>Up to 500</td><td>€690</td></tr>
     <tr><td>Up to 2,000</td><td>€1,490</td></tr>
     <tr><td>Up to 5,000</td><td>€2,900</td></tr>
-    <tr><td>More than that<small>or you're a consultant with several clients</small></td><td style="font-size:17px;font-weight:600">Get in touch</td></tr>
+    <tr><td>More than 5,000<small>or you're a consultant with several clients</small></td><td style="font-size:17px;font-weight:600">Get in touch</td></tr>
   </table>
-  <p style="color:var(--soft);font-size:15px;max-width:700px">One license covers one tenant and data collected in the 30 days after you buy. Prices in euros; VAT may be added at checkout. If the preview doesn't show a saving bigger than the price, please don't buy it.</p>
+  <p style="color:var(--soft);font-size:15px;max-width:700px">One license covers one tenant and data collected in the 30 days after you buy. Prices in euros; VAT may be added at checkout. If the preview doesn't show savings bigger than the price, please don't buy it.</p>
 </div></section>
 
 <style>
@@ -207,10 +207,10 @@ section{padding:84px 0}
 </style>
 <section id="faq"><div class="wrap narrow">
   <h2>Questions</h2>
-  <details><summary>Does it work on a Mac?</summary><p>Not yet. It needs Windows, PowerShell 7 and Microsoft's Graph PowerShell module. The guide shows how to install both. You don't need Python.</p></details>
-  <details><summary>What permissions does it ask for?</summary><p>Read-only access to users, licenses and usage reports through Microsoft Graph. Your admin approves them once. The Admin Guide walks through it step by step, including the most common sign-in problems.</p></details>
+  <details><summary>Does it work on a Mac?</summary><p>Not yet. It needs Windows, PowerShell 7, and Microsoft's Graph PowerShell module. The guide shows how to install them. You don't need Python.</p></details>
+  <details><summary>What permissions does it ask for?</summary><p>Read-only access to users, licenses, and usage reports through Microsoft Graph. Your admin approves these permissions once. The Admin Guide walks you through it step by step, including the most common sign-in problems.</p></details>
   <details><summary>Our usage reports show "(Unknown)" instead of names.</summary><p>Microsoft hides names in usage reports when a privacy setting in the admin center is on, and sometimes for a while on new tenants. The guide shows where to check. Without names, Leanseat still finds unassigned licenses, but it can't judge who is active.</p></details>
-  <details><summary>Why no refunds?</summary><p>Because you see the saving and the price before you pay. If the numbers don't work for you, just don't buy.</p></details>
+  <details><summary>Why no refunds?</summary><p>Because you see the savings and the price before you pay. If the numbers don't work for you, just don't buy.</p></details>
   <details><summary>Can I run it more than once?</summary><p>Within the 30 days, as often as you like. For a fresh look later, say before your next renewal, you buy a new license for that tenant.</p></details>
   <details><summary>Is this made by Microsoft?</summary><p>No. It's an independent tool for Microsoft 365.</p></details>
 </div></section>
@@ -232,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </style>
 <footer><div class="wrap">
   <span>© 2026 Leanseat · <a href="mailto:hello@leanseat.app">hello@leanseat.app</a></span>
-  <span>Microsoft 365 is a trademark of Microsoft Corporation. Leanseat isn't affiliated with Microsoft.</span>
+  <span>Microsoft 365 is a trademark of Microsoft Corporation. Leanseat is not affiliated with Microsoft.</span>
 </div></footer>
 
 <script>
